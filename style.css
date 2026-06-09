@@ -1,0 +1,551 @@
+/* ==========================================================================
+   1. VARIABLES Y PALETA DE COLORES (Tema Oscuro por defecto)
+   ========================================================================== */
+:root {
+    --bg-color: #0b0f19;
+    --card-bg: #111827;
+    --text-color: #f3f4f6;
+    --text-muted: #9ca3af;
+    --border-color: #1f2937;
+    --accent-gradient: linear-gradient(135deg, #6366f1, #3b82f6);
+    --accent-color: #6366f1;
+    --shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.7);
+    --card-hover-border: #374151;
+    --toggle-icon-color: #f3f4f6;
+    --express-filter: invert(1);
+    --svg-icon-filter: invert(99%) sepia(2%) saturate(571%) hue-rotate(192deg) brightness(114%) contrast(93%);
+}
+
+/* Variables para Modo Claro */
+[data-theme="light"] {
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-color: #0f172a;
+    --text-muted: #475569;
+    --border-color: #e2e8f0;
+    --accent-gradient: linear-gradient(135deg, #4f46e5, #2563eb);
+    --accent-color: #4f46e5;
+    --shadow: 0 10px 25px -15px rgba(0, 0, 0, 0.08);
+    --card-hover-border: #cbd5e1;
+    --toggle-icon-color: #0f172a;
+    --express-filter: invert(0);
+    --svg-icon-filter: invert(7%) sepia(21%) saturate(2204%) hue-rotate(193deg) brightness(96%) contrast(97%);
+}
+
+/* ==========================================================================
+   2. ESTILOS GENERALES Y BASE
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s, color 0.3s;
+    line-height: 1.6;
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 5rem 1.5rem;
+}
+
+/* ==========================================================================
+   3. HEADER, NAVBAR & COMPONENTES COMUNES
+   ========================================================================== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 10%;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    background-color: rgba(11, 15, 25, 0.7);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+    transition: background-color 0.3s;
+}
+
+[data-theme="light"] header {
+    background-color: rgba(248, 250, 252, 0.7);
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: -0.025em;
+}
+
+.logo .dot {
+    color: var(--accent-color);
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--text-color);
+}
+
+#theme-toggle {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    padding: 0;
+    cursor: pointer;
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+#theme-toggle:hover {
+    background-color: var(--card-bg);
+}
+
+.theme-icon {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--toggle-icon-color);
+    background: linear-gradient(to right, var(--toggle-icon-color) 50%, transparent 50%);
+    transition: transform 0.3s ease;
+}
+
+#theme-toggle:hover .theme-icon {
+    transform: rotate(30deg);
+}
+
+/* ==========================================================================
+   4. SECCIÓN HERO (PRESENTACIÓN)
+   ========================================================================== */
+.hero {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 9rem;
+    padding-top: 2rem;
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--accent-color);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+}
+
+.hero-greeting {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    margin: 0 0 0.25rem 0;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin: 0 0 1rem 0;
+    letter-spacing: -0.04em;
+}
+
+.subtitle {
+    font-size: 1.3rem;
+    font-weight: 600;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+    max-width: 600px;
+}
+
+.description {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    max-width: 650px;
+    margin-bottom: 2.5rem;
+}
+
+.hero-cta {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.hero-email-display {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.hero-email-display .email-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* ==========================================================================
+   5. SECCIÓN SOBRE MÍ (PIRÁMIDE SIMÉTRICA)
+   ========================================================================== */
+.about-section {
+    text-align: center;
+    margin-bottom: 9rem;
+    scroll-margin-top: 6rem;
+}
+
+.about-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 3.5rem;
+}
+
+.gradient-text {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.pyramid-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.pyramid-item {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    display: flex;
+    gap: 1.25rem;
+    text-align: left;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.pyramid-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--card-hover-border);
+}
+
+.item-top {
+    max-width: 500px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.pyramid-base {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.about-icon {
+    display: flex;
+    align-items: flex-start;
+    padding-top: 0.1rem;
+}
+
+.about-icon-svg {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    filter: var(--svg-icon-filter);
+}
+
+.about-text h3 {
+    margin: 0 0 0.4rem 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-color);
+    letter-spacing: -0.01em;
+}
+
+.about-text p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   6. SECCIÓN DE TECNOLOGÍAS
+   ========================================================================== */
+.tech-section {
+    text-align: center;
+    margin-bottom: 9rem;
+    scroll-margin-top: 6rem;
+}
+
+.tech-section h2, .projects h2 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+    letter-spacing: -0.02em;
+}
+
+.tech-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    justify-content: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.tech-item {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 0.6rem 1.1rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.tech-icon-svg {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.tech-express-icon {
+    filter: var(--express-filter);
+}
+
+/* ==========================================================================
+   7. SECCIÓN DE PROYECTOS (TARJETAS)
+   ========================================================================== */
+.projects {
+    margin-bottom: 5rem;
+    scroll-margin-top: 6rem;
+}
+
+.projects h2 {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: var(--shadow);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--card-hover-border);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+}
+
+.card-content {
+    padding: 2rem;
+}
+
+.project-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.card h3 {
+    margin: 0 0 0.75rem 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.card-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.card-footer {
+    padding: 0 2rem 2rem 2rem;
+}
+
+.tags {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.tags span {
+    background-color: rgba(99, 102, 241, 0.05);
+    color: var(--accent-color);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    border: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+/* ==========================================================================
+   8. BOTONES
+   ========================================================================== */
+.btn {
+    text-decoration: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: var(--accent-gradient);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: var(--card-bg);
+    border-color: var(--card-hover-border);
+}
+
+.btn-card {
+    background: var(--text-color);
+    color: var(--bg-color);
+    width: 100%;
+    text-align: center;
+    padding: 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.btn-card:hover {
+    opacity: 0.9;
+}
+
+/* ==========================================================================
+   9. FOOTER Y ENLACES PREMIUM
+   ========================================================================== */
+footer {
+    text-align: center;
+    padding: 4rem 1.5rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.footer-link {
+    color: var(--text-color);
+    font-weight: 600;
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 2px;
+}
+
+.footer-link::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background: var(--accent-gradient);
+    transform-origin: bottom right;
+    transition: transform 0.25s ease-out;
+}
+
+.footer-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* ==========================================================================
+   10. MEDIA QUERIES (ADAPTACIÓN RESPONSIVE)
+   ========================================================================== */
+@media (max-width: 768px) {
+    header { padding: 1.5rem 5%; }
+    .nav-links { display: none; }
+    .pyramid-container { gap: 1.5rem; }
+    .pyramid-base { grid-template-columns: 1fr; gap: 1.5rem; }
+    .item-top { max-width: 100%; }
+}
+
+@media (max-width: 640px) {
+    .hero h1 { font-size: 2.5rem; }
+    .about-title { font-size: 2rem; margin-bottom: 2.5rem; }
+    .hero-cta { flex-direction: column; width: 100%; }
+    .btn { text-align: center; }
+    main { padding: 3rem 1rem; }
+    .hero, .about-section, .tech-section { margin-bottom: 6rem; }
+}

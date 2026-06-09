@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Desarrollador Web FullStack</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">pablodegalvez<span class="dot">.</span>dev</div>
+        <!-- Navbar con enlaces de secciones -->
+        <nav class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#sobre-mi">Sobre mí</a></li>
+                <li><a href="#tecnologias">Tecnologías</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+            </ul>
+            <button id="theme-toggle" aria-label="Cambiar tema">
+                <span class="theme-icon"></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Sección de Presentación (Jerarquía Corregida) -->
+        <section id="inicio" class="hero">
+            <span class="badge">Disponible para trabajar</span>
+            
+            <h1>Pablo De Gálvez Pozo</h1>
+            <p class="subtitle">Desarrollador FullStack | Backend en formación (Java & Spring)</p>
+            <p class="description">
+                Técnico Superior en DAW. Especializado en construir arquitecturas backend seguras e interfaces eficientes. Actualmente dedicando mi tiempo por completo a dominar el ecosistema Java corporativo.
+            </p>
+            <div class="hero-cta">
+                <a href="mailto:pablo.degalvezpozo@gmail.com" class="btn btn-primary">Contactar por correo</a>
+                <a href="https://github.com/pablodegalvez" target="_blank" class="btn btn-secondary">Ver GitHub</a>
+            </div>
+             <!-- Nuevo bloque para mostrar el correo escrito -->
+            <div class="hero-email-display">
+                <img src="./images/mail.svg" alt="Email" class="about-icon-svg email-icon">
+                <span>pablo.degalvezpozo@gmail.com</span>
+            </div>
+        </section>
+
+        <!-- Sección Sobre Mí (Diseño Geométrico en Pirámide) -->
+        <section id="sobre-mi" class="about-section">
+            <h2 class="about-title">Sobre <span class="gradient-text">mí</span></h2>
+            
+            <div class="pyramid-container">
+                <!-- Cúspide de la pirámide (Fisioterapia - Centrado) -->
+                <div class="pyramid-item item-top">
+                    <div class="about-icon">
+                        <img src="./images/heart-code.svg" alt="Salud" class="about-icon-svg">
+                    </div>
+                    <div class="about-text">
+                        <h3>+8 Años en Fisioterapia</h3>
+                        <p>Mi experiencia clínica que me ha aportado constancia, una mentalidad resolutiva y habilidades en comunicación y gestión de personas.</p>
+                    </div>
+                </div>
+                
+                <!-- Base de la pirámide (Dos columnas inferiores) -->
+                <div class="pyramid-base">
+                    <div class="pyramid-item">
+                        <div class="about-icon">
+                            <img src="./images/rocket.svg" alt="Salto" class="about-icon-svg">
+                        </div>
+                        <div class="about-text">
+                            <h3>El Salto Vocacional</h3>
+                            <p>Decidí transformar mi pasión por la tecnología en mi profesión, cursando el Grado Superior en DAW.</p>
+                        </div>
+                    </div>
+
+                    <div class="pyramid-item">
+                        <div class="about-icon">
+                            <img src="./images/terminal-2.svg" alt="Código" class="about-icon-svg">
+                        </div>
+                        <div class="about-text">
+                            <h3>Perfil Híbrido</h3>
+                            <p>Combino la disciplina del sector sanitario con arquitecturas backend limpias. Próxima parada: Java.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Tecnologías con Iconos de svgl.app -->
+        <section id="tecnologias" class="tech-section">
+            <h2>Tecnologías que domino</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <img src="./images/React_light.svg" alt="React" class="tech-icon-svg">
+                    <span>React</span>
+                </div>
+                <div class="tech-item">
+                    <img src="./images/nodejs.svg" alt="Node.js" class="tech-icon-svg">
+                    <span>Node.js</span>
+                </div>
+                <div class="tech-item">
+                    <img src="./images/expressjs.svg" alt="Express" class="tech-icon-svg tech-express-icon">
+                    <span>Express</span>
+                </div>
+                <div class="tech-item">
+                    <img src="./images/jwt.svg" alt="JWT" class="tech-icon-svg">
+                    <span>JWT</span>
+                </div>
+                <div class="tech-item">
+                    <img src="./images/javascript.svg" alt="JavaScript" class="tech-icon-svg">
+                    <span>JavaScript</span>
+                </div>
+                <div class="tech-item">
+                    <img src="./images/git.svg" alt="Git" class="tech-icon-svg">
+                    <span>Git / GitHub</span>
+                </div>
+                <div class="tech-item">
+                    <img src="./images/html5.svg" alt="HTML5" class="tech-icon-svg">
+                    <span>HTML5 / CSS3</span>
+                </div>
+                <div class="tech-item">
+                    <img src="./images/tailwindcss.svg" alt="Tailwind" class="tech-icon-svg">
+                    <span>Tailwind</span>
+                </div>
+                <div class="tech-item">
+                    <img src="./images/postgresql.svg" alt="PostgreSQL" class="tech-icon-svg">
+                    <span>PostgreSQL</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Proyectos -->
+        <section id="proyectos" class="projects">
+            <h2>Proyectos Destacados</h2>
+            <div class="grid">
+                
+                <!-- Tarjeta 1: Visitas Virtuales Zaitec -->
+                <article class="card">
+                    <div class="card-content">
+                        <div class="project-icon">🌐</div>
+                        <h3>Visualizador de Centros 3D</h3>
+                        <p class="card-desc">Plataforma interactiva para la gestión de entornos y puntos de interés mediante renderizado WebGL en tiempo real.</p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="tags">
+                            <span>React</span>
+                            <span>React-Router</span>
+                            <span>WebGL</span>
+                        </div>
+                        <a href="https://github.com/pablodegalvez/VisitasVirtualesZaitec" target="_blank" class="btn btn-card">Ver Código</a>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 2: API Auth Node -->
+                <article class="card">
+                    <div class="card-content">
+                        <div class="project-icon">🔑</div>
+                        <h3>Servicio de Autenticación</h3>
+                        <p class="card-desc">API REST segura con registro cifrado, control de acceso por tokens JWT, subida de archivos y gestión horaria compleja.</p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="tags">
+                            <span>Node.js</span>
+                            <span>Express</span>
+                            <span>JWT</span>
+                            <span>Multer</span>
+                            <span>Day.js</span>
+                        </div>
+                        <a href="https://github.com/pablodegalvez/api-jwt-node-express" target="_blank" class="btn btn-card">Ver Código</a>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 3: API de Pokémon -->
+                <article class="card">
+                    <div class="card-content">
+                        <div class="project-icon">👾</div>
+                        <h3>Pokedex Manager</h3>
+                        <p class="card-desc">Aplicación frontend conectada a PokéAPI con sistemas optimizados de búsqueda asíncrona y filtrado dinámico local.</p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="tags">
+                            <span>React</span>
+                            <span>JavaScript</span>
+                            <span>Rest API</span>
+                        </div>
+                        <a href="https://github.com/pablodegalvez/poke-api" target="_blank" class="btn btn-card">Ver Código</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Conectemos en <a href="https://linkedin.com" target="_blank" class="footer-link">LinkedIn</a> o visita mi <a href="https://github.com" target="_blank" class="footer-link">GitHub</a>.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
